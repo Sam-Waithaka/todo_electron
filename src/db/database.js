@@ -20,6 +20,30 @@ class AppDatabase{
         `)
         console.log('db initialised')
     }
+
+    addTask(title){
+        const stmt = this.db.prepare('INSERT INTO tasks (title) VALUES (?)')
+        const info = stmt.run(title)
+        return {
+            id: info.lastInsertRowid,
+            title: title,
+            completed: 0
+        }
+    }
+    deleteTask(id){
+        const stmt = this.db.prepare('DELETE FROM tasks WHERE id = ?')
+        const info = stmt.run(id)
+        return info.changes > 0
+    }
+    markComplete({id, completed}){
+        const stmt = this.db.prepare('UPDATE tasks SET completed = WHERE id = ?')
+        const info = stmt.run(completed, id)
+        return info.changes > 0
+    }
+    getAllTasks(){
+        const stmt = this.db.prepare('SELECT FROM tasks ORDER BY OD DESC')
+        return stmt.all()
+    }
 }
 
 export default AppDatabase;
